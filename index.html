@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roquetify — Player de Música Local-First para PC e Android</title>
+  <meta name="description" content="Roquetify é um reprodutor de música independente, gratuito e local-first para Windows e Android, com importação opcional de playlists do YouTube e Spotify." />
+  <link rel="icon" type="image/png" href="./logo-120.png" />
+  <style>
+    :root { color-scheme: dark; --bg: #0b0c12; --card: #141622; --line: #26293a; --text: #f3f5fa; --sub: #a3aac0; --brand: #1ed760; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at top, #182235 0%, var(--bg) 52%); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
+    .brand img { width: 52px; height: 52px; border-radius: 12px; display: block; }
+    .brand strong { font-size: 1.35rem; letter-spacing: -0.02em; display: block; }
+    .brand small { color: var(--sub); font-size: 0.85rem; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    nav a { color: var(--sub); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+    nav a:hover { color: var(--brand); }
+    .hero { margin-top: 32px; padding: 30px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(1.75rem, 3.6vw, 2.35rem); line-height: 1.18; }
+    .hero p { margin: 0 0 18px; color: var(--sub); font-size: 1.02rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 0.94rem; }
+    .btn-primary { background: var(--brand); color: #09110c; }
+    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card { padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    .card h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--sub); font-size: 0.92rem; }
+    .oauth-box { margin-top: 24px; padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    .oauth-box h2 { margin: 0 0 10px; font-size: 1.12rem; }
+    .oauth-box p, .oauth-box li { color: var(--sub); font-size: 0.93rem; }
+    .oauth-box ul { margin: 8px 0 0; padding-left: 20px; }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; color: var(--sub); font-size: 0.88rem; }
+    footer a { color: var(--brand); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="./logo-120.png" alt="Logotipo do Roquetify" width="52" height="52" />
+        <span><strong>Roquetify</strong><small>Player Local-First · Windows &amp; Android</small></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="./">Início</a>
+        <a href="./privacidade.html">Política de Privacidade</a>
+        <a href="./termos.html">Termos de Serviço</a>
+        <a href="https://github.com/Fernando-Roque-Original/roquetify-pc" rel="noopener noreferrer">Código-fonte (GitHub)</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Sua biblioteca musical local, rápida e sem rastreamento.</h1>
+        <p>
+          O <strong>Roquetify</strong> é um reprodutor de música de código aberto para Windows (Desktop) e Android.
+          Organize faixas locais e playlists, ajuste som no Equalizador de 10 bandas com DSP em tempo real, acompanhe
+          letras sincronizadas na Vitrine e importe suas playlists pessoais do YouTube / YouTube Music ou Spotify
+          diretamente no seu dispositivo.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Fernando-Roque-Original/roquetify-pc" rel="noopener noreferrer">Abrir repositório no GitHub</a>
+          <a class="btn btn-secondary" href="./privacidade.html">Ler Política de Privacidade</a>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Principais recursos">
+        <article class="card">
+          <h2>100% Local-First</h2>
+          <p>Não mantemos servidores externos nem bancos de dados de usuários. Suas playlists, curtidas e sessões ficam guardadas exclusivamente no seu computador ou celular.</p>
+        </article>
+        <article class="card">
+          <h2>Importação Opcional via OAuth</h2>
+          <p>A conexão com a Conta Google (escopo somente leitura <code>youtube.readonly</code>) é totalmente opcional e serve exclusivamente para listar e importar suas playlists do YouTube.</p>
+        </article>
+        <article class="card">
+          <h2>Vitrine, Estúdio DSP e Letras</h2>
+          <p>Equalizador paramétrico de 10 bandas, modo Karaokê, normalização de volume, visualizador espectral reativo à batida e sincronização local PC ↔ Celular via Wi-Fi/QR.</p>
+        </article>
+      </section>
+
+      <section class="oauth-box" aria-label="Google API Disclosure">
+        <h2>Uso de Dados da API do Google (Summary for Google OAuth Verification)</h2>
+        <p>
+          <strong>Roquetify</strong> is a local-first desktop and mobile music player. When a user voluntarily chooses
+          to sign in with Google, Roquetify requests only the read-only scope
+          <code>https://www.googleapis.com/auth/youtube.readonly</code> to list the user's YouTube / YouTube Music
+          playlists and liked music videos so the user can import them into their local library.
+        </p>
+        <ul>
+          <li>All OAuth tokens stay strictly on the user's own device (encrypted with OS DPAPI / AES-256-GCM).</li>
+          <li>Roquetify operates no backend cloud servers, collects no analytics, and never sells or shares Google user data with third parties.</li>
+          <li>Roquetify's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Roquetify · Projeto mantido por Fernando Roque</span>
+      <span>
+        <a href="./privacidade.html">Política de Privacidade (Privacy Policy)</a> ·
+        <a href="./termos.html">Termos de Serviço (Terms of Service)</a> ·
+        <a href="https://github.com/Fernando-Roque-Original/roquetify-pc/issues" rel="noopener noreferrer">Suporte</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

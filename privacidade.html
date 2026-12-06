@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Política de Privacidade — Roquetify</title>
+  <meta name="description" content="Política de Privacidade oficial do aplicativo Roquetify (Windows e Android), incluindo o uso limitado de dados das APIs do Google e Spotify." />
+  <link rel="icon" type="image/png" href="./logo-120.png" />
+  <style>
+    :root { color-scheme: dark; --bg: #0b0c12; --card: #141622; --line: #26293a; --text: #f3f5fa; --sub: #b3bad0; --brand: #1ed760; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    main { max-width: 820px; margin: 0 auto; padding: 36px 20px 64px; }
+    .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.15rem; }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; }
+    .top nav { display: flex; gap: 16px; }
+    .top nav a { color: var(--sub); text-decoration: none; font-size: 0.9rem; }
+    .top nav a:hover { color: var(--brand); }
+    h1 { margin: 0 0 6px; font-size: 1.9rem; }
+    .meta { color: var(--sub); font-size: 0.9rem; margin: 0 0 26px; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--text); }
+    p, li { color: var(--sub); font-size: 0.95rem; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    code { background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 6px; color: var(--text); font-size: 0.88em; }
+    a { color: var(--brand); }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--sub); font-size: 0.88rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="top">
+      <a class="brand" href="./"><img src="./logo-120.png" alt="Roquetify" width="38" height="38" />Roquetify</a>
+      <nav aria-label="Links legais">
+        <a href="./">Início</a>
+        <a href="./privacidade.html">Política de Privacidade</a>
+        <a href="./termos.html">Termos de Serviço</a>
+      </nav>
+    </div>
+
+    <h1>Política de Privacidade (Privacy Policy)</h1>
+    <p class="meta">Aplicativo: Roquetify (Desktop Windows e Android) · Última atualização: 6 de dezembro de 2026</p>
+
+    <section>
+      <h2>1. Arquitetura 100% Local-First</h2>
+      <p>
+        O <strong>Roquetify</strong> funciona integralmente no dispositivo do usuário (computador Windows ou celular Android),
+        por meio de um servidor loopback local (<code>127.0.0.1</code>). O desenvolvedor do Roquetify <strong>não opera
+        servidores em nuvem</strong>, não mantém bancos de dados remotos de usuários, não exibe anúncios e não executa
+        telemetria ou rastreamento de uso.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Dados Acessados via Google OAuth (YouTube Data API v3)</h2>
+      <p>
+        O login com sua Conta Google no Roquetify é <strong>totalmente opcional</strong>. Caso você opte por conectar sua
+        conta, o aplicativo solicita exclusivamente o escopo somente leitura:
+      </p>
+      <ul>
+        <li><code>https://www.googleapis.com/auth/youtube.readonly</code> — utilizado exclusivamente para listar o nome do seu canal, suas playlists pessoais/não listadas e sua lista de vídeos/músicas marcados com "Gostei" para importação sob demanda na sua biblioteca local.</li>
+      </ul>
+      <p>
+        O Roquetify <strong>não solicita</strong> permissão de escrita, modificação ou exclusão no YouTube e não acessa
+        e-mails, contatos, arquivos do Google Drive ou qualquer outro serviço Google.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Dados Acessados via Spotify OAuth (Opcional)</h2>
+      <p>
+        Caso você opte por conectar sua conta Spotify via OAuth 2.0 com PKCE, o aplicativo solicita apenas os escopos
+        somente leitura <code>playlist-read-private</code>, <code>playlist-read-collaborative</code> e
+        <code>user-library-read</code> para listar e importar suas playlists e músicas curtidas para o seu dispositivo.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Armazenamento, Criptografia e Compartilhamento</h2>
+      <ul>
+        <li><strong>Armazenamento local exclusivo:</strong> tokens de sessão (<code>access_token</code> e <code>refresh_token</code>) são armazenados localmente no seu próprio aparelho, protegidos por criptografia <strong>AES-256-GCM</strong> com chave derivada do armazenamento seguro do sistema operacional (Windows DPAPI via Electron <code>safeStorage</code> ou armazenamento privado do app Android).</li>
+        <li><strong>Zero compartilhamento:</strong> nenhum dado do Google, Spotify ou da sua biblioteca musical é enviado ao desenvolvedor, vendido, alugado ou compartilhado com terceiros, nem utilizado para publicidade ou treinamento de modelos de IA.</li>
+        <li><strong>Sincronização Wi-Fi opcional:</strong> o recurso de sincronização PC ↔ Celular transfere apenas suas playlists e preferências diretamente na sua rede Wi-Fi local (RFC 1918), protegido por PIN temporário de 6 dígitos, e <strong>nunca</strong> transmite tokens OAuth ou credenciais.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Conformidade com a Política de Dados de Usuário dos Serviços de API do Google (Limited Use)</h2>
+      <p>
+        O uso e a transferência pelo Roquetify para qualquer outro aplicativo das informações recebidas das APIs do Google
+        cumprem integralmente a
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+        incluindo os requisitos de <strong>Uso Limitado (Limited Use)</strong>.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Retenção, Exclusão e Revogação de Acesso</h2>
+      <p>
+        Você pode desconectar sua conta a qualquer momento dentro do Roquetify (em <em>Importar → Desconectar</em>), o que
+        apaga imediatamente os tokens locais do dispositivo. Você também pode revogar o acesso diretamente na sua Conta Google em
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>
+        ou nas configurações de aplicativos conectados da sua conta Spotify. Desinstalar o Roquetify e apagar sua pasta de
+        dados remove integralmente todas as informações armazenadas localmente.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. English Summary (Google OAuth Trust &amp; Safety Reference)</h2>
+      <p>
+        Roquetify is a local-first music player running solely on the user's device. Google OAuth
+        (<code>youtube.readonly</code>) is optional and used strictly to read and import the user's YouTube playlists and
+        liked videos locally. No developer backend exists, no user data leaves the device to our servers, and no data is
+        shared, sold, or used for advertising or AI/ML training. Tokens are encrypted locally via OS secure storage and can
+        be cleared inside the app or revoked at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Contato</h2>
+      <p>
+        Dúvidas sobre privacidade ou segurança podem ser encaminhadas pelo canal oficial de suporte no GitHub:
+        <a href="https://github.com/Fernando-Roque-Original/roquetify-pc/issues" target="_blank" rel="noopener noreferrer">github.com/Fernando-Roque-Original/roquetify-pc/issues</a>
+        ou pelo e-mail de suporte listado na tela de consentimento do aplicativo.
+      </p>
+    </section>
+
+    <footer>
+      <span><a href="./">← Voltar à página inicial do Roquetify</a></span>
+      <span><a href="./termos.html">Termos de Serviço</a></span>
+    </footer>
+  </main>
+</body>
+</html>
